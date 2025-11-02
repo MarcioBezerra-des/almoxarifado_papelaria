@@ -75,7 +75,7 @@ Um sistema web simples e moderno para gerenciar o estoque de materiais de papela
 
 1. **Clone ou baixe o projeto**
 ```bash
-git clone (https://github.com/MarcioBezerra-des/almoxarifado_papelaria)
+git clone https://github.com/MarcioBezerra-des/almoxarifado_papelaria
 cd almoxarifado_papelaria
 ```
 
