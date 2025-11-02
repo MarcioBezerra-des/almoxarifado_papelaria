@@ -16,10 +16,10 @@ Um sistema web simples e moderno para gerenciar o estoque de materiais de papela
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Backend:** PHP 8 com PDO
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+)
-- **Banco de Dados:** MySQL
-- **Containerização:** Docker com XAMPP
+- **Backend:** ![PHP](https://img.shields.io/badge/PHP-8.0-777BB4?style=for-the-badge&logo=php&logoColor=white)
+- **Frontend:** ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+- **Banco de Dados:** ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+- **Containerização:** ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 - **Icons:** Font Awesome
 
 ## 📋 Funcionalidades
