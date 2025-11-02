@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almoxarifado - Papelaria</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            gap: 4px;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #64748b;
+        }
+
+        .nav-tab.active {
+            background: #6366f1;
+            color: white;
+            box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #6366f1;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #6366f1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5b21b6;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            border-left: 4px solid #059669;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            border-left-color: #dc2626;
+        }
+
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-box input {
+            padding-left: 40px;
+            width: 100%;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                overflow-x: auto;
+            }
+            
+            .nav-tab {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-boxes"></i> Sistema de Almoxarifado</h1>
+            <p>Gestão completa de materiais e vendas</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('dashboard')">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </button>
+            <button class="nav-tab" onclick="showTab('materials')">
+                <i class="fas fa-boxes"></i> Materiais
+            </button>
+            <button class="nav-tab" onclick="showTab('sales')">
+                <i class="fas fa-shopping-cart"></i> Vendas
+            </button>
+            <button class="nav-tab" onclick="showTab('reports')">
+                <i class="fas fa-chart-line"></i> Relatórios
+            </button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="metric-value" id="total-materials">0</div>
+                    <div class="metric-label">Total de Materiais</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="total-items">0</div>
+                    <div class="metric-label">Itens em Estoque</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="total-value">R$ 0,00</div>
+                    <div class="metric-label">Valor do Estoque</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="total-sales">R$ 0,00</div>
+                    <div class="metric-label">Vendas Hoje</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-chart-bar"></i> Resumo do Estoque</h2>
+                <table id="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Quantidade</th>
+                            <th>Valor Unitário</th>
+                            <th>Valor Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-materials">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Materials Tab -->
+        <div id="materials" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-plus"></i> Adicionar Material</h2>
+                <form id="material-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nome">Nome do Material</label>
+                            <input type="text" id="nome" name="nome" required placeholder="Ex: Caneta Azul">
+                        </div>
+                        <div class="form-group">
+                            <label for="quantidade">Quantidade</label>
+                            <input type="number" id="quantidade" name="quantidade" min="0" required placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="valor">Valor de Compra (R$)</label>
+                            <input type="number" id="valor" name="valor" min="0" step="0.01" required placeholder="0,00">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Salvar Material
+                    </button>
+                    <button type="button" class="btn" onclick="resetForm()" style="display:none;" id="cancel-btn">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-list"></i> Lista de Materiais</h2>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search" placeholder="Buscar material...">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Quantidade</th>
+                            <th>Valor Compra</th>
+                            <th>Valor Total</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materials-list">
+                    </tbody>
+                </table>
+                <div id="no-materials" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Nenhum material cadastrado</h3>
+                    <p>Adicione seu primeiro material para começar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Tab -->
+        <div id="sales" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-shopping-cart"></i> Realizar Venda</h2>
+                <form id="sales-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="material-select">Material</label>
+                            <select id="material-select" name="material_id" required>
+                                <option value="">Selecione um material</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantidade-venda">Quantidade</label>
+                            <input type="number" id="quantidade-venda" name="quantidade" min="1" required>
+                            <small id="estoque-disponivel"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="valor-venda">Valor de Venda (R$)</label>
+                            <input type="number" id="valor-venda" name="valor_venda" min="0" step="0.01" required>
+                            <small id="valor-compra-info"></small>
+                        </div>
+                    </div>
+                    
+                    <div id="sale-summary" style="display: none; background: #f0f9ff; padding: 16px; border-radius: 8px; margin: 16px 0;">
+                        <h3>Resumo da Venda</h3>
+                        <p><strong>Total: </strong><span id="total-venda">R$ 0,00</span></p>
+                        <p><strong>Lucro: </strong><span id="lucro-estimado">R$ 0,00</span></p>
+                        <p><strong>Margem: </strong><span id="margem-lucro">0%</span></p>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-shopping-cart"></i> Realizar Venda
+                    </button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-history"></i> Vendas Recentes</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Quantidade</th>
+                            <th>Valor Venda</th>
+                            <th>Lucro</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-sales">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-chart-line"></i> Relatórios de Vendas</h2>
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-value" id="total-vendas-count">0</div>
+                        <div class="metric-label">Vendas Realizadas</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="receita-total">R$ 0,00</div>
+                        <div class="metric-label">Receita Total</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="lucro-total">R$ 0,00</div>
+                        <div class="metric-label">Lucro Total</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="margem-media">0%</div>
+                        <div class="metric-label">Margem Média</div>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Vendido</th>
+                            <th>Receita</th>
+                            <th>Lucro</th>
+                            <th>Margem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-products">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        class SimpleMaterialManager {
+            constructor() {
+                this.apiUrl = '../BackEnd/api.php';
+                this.vendasApiUrl = '../BackEnd/vendas_api.php';
+                this.currentEditId = null;
+                this.materials = [];
+                
+                this.initializeEventListeners();
+                this.loadMaterials();
+                this.loadSales();
+            }
+
+            initializeEventListeners() {
+                document.getElementById('material-form').addEventListener('submit', (e) => this.handleSubmit(e));
+                document.getElementById('sales-form').addEventListener('submit', (e) => this.handleSaleSubmit(e));
+                document.getElementById('search').addEventListener('input', (e) => this.handleSearch(e));
+                document.getElementById('material-select').addEventListener('change', () => this.updateSaleInfo());
+                document.getElementById('quantidade-venda').addEventListener('input', () => this.calculateSaleTotal());
+                document.getElementById('valor-venda').addEventListener('input', () => this.calculateSaleTotal());
+            }
+
+            showLoading() {
+                document.getElementById('loading').style.display = 'flex';
+            }
+
+            hideLoading() {
+                document.getElementById('loading').style.display = 'none';
+            }
+
+            showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = `toast ${type}`;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            async loadMaterials() {
+                try {
+                    this.showLoading();
+                    const response = await fetch(this.apiUrl);
+                    this.materials = await response.json();
+                    this.renderMaterials();
+                    this.renderDashboard();
+                    this.updateMaterialSelect();
+                    this.updateMetrics();
+                } catch (error) {
+                    this.showToast('Erro ao carregar materiais', 'error');
+                } finally {
+                    this.hideLoading();
+                }
+            }
+
+            renderMaterials() {
+                const tbody = document.getElementById('materials-list');
+                const noMaterials = document.getElementById('no-materials');
+                
+                if (this.materials.length === 0) {
+                    tbody.innerHTML = '';
+                    noMaterials.style.display = 'block';
+                    return;
+                }
+                
+                noMaterials.style.display = 'none';
+                tbody.innerHTML = this.materials.map(material => `
+                    <tr>
+                        <td>${material.nome}</td>
+                        <td>${material.quantidade}</td>
+                        <td>R$ ${parseFloat(material.valor_compra).toFixed(2)}</td>
+                        <td>R$ ${(material.quantidade * parseFloat(material.valor_compra)).toFixed(2)}</td>
+                        <td class="actions">
+                            <button class="btn btn-sm btn-primary" onclick="app.editMaterial(${material.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="app.deleteMaterial(${material.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            renderDashboard() {
+                const tbody = document.getElementById('dashboard-materials');
+                tbody.innerHTML = this.materials.map(material => {
+                    const status = material.quantidade < 5 ? 
+                        '<span style="color: #dc2626;">Baixo Estoque</span>' : 
+                        '<span style="color: #059669;">Normal</span>';
+                    
+                    return `
+                        <tr>
+                            <td>${material.nome}</td>
+                            <td>${material.quantidade}</td>
+                            <td>R$ ${parseFloat(material.valor_compra).toFixed(2)}</td>
+                            <td>R$ ${(material.quantidade * parseFloat(material.valor_compra)).toFixed(2)}</td>
+                            <td>${status}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            updateMaterialSelect() {
+                const select = document.getElementById('material-select');
+                select.innerHTML = '<option value="">Selecione um material</option>' +
+                    this.materials.filter(m => m.quantidade > 0).map(material => 
+                        `<option value="${material.id}">${material.nome} (${material.quantidade} disponível)</option>`
+                    ).join('');
+            }
+
+            updateMetrics() {
+                const totalMaterials = this.materials.length;
+                const totalItems = this.materials.reduce((sum, m) => sum + parseInt(m.quantidade), 0);
+                const totalValue = this.materials.reduce((sum, m) => sum + (m.quantidade * parseFloat(m.valor_compra)), 0);
+                
+                document.getElementById('total-materials').textContent = totalMaterials;
+                document.getElementById('total-items').textContent = totalItems;
+                document.getElementById('total-value').textContent = `R$ ${totalValue.toFixed(2)}`;
+            }
+
+            async handleSubmit(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData);
+                
+                try {
+                    this.showLoading();
+                    
+                    const url = this.currentEditId ? `${this.apiUrl}/${this.currentEditId}` : this.apiUrl;
+                    const method = this.currentEditId ? 'PUT' : 'POST';
+                    
+                    const response = await fetch(url, {
+                        method,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    if (response.ok) {
+                        this.showToast(this.currentEditId ? 'Material atualizado!' : 'Material adicionado!');
+                        this.resetForm();
+                        this.loadMaterials();
+                    } else {
+                        throw new Error('Erro na requisição');
+                    }
+                } catch (error) {
+                    this.showToast('Erro ao salvar material', 'error');
+                } finally {
+                    this.hideLoading();
+                }
+            }
+
+            async handleSaleSubmit(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData);
+                
+                try {
+                    this.showLoading();
+                    
+                    const response = await fetch(this.vendasApiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    if (response.ok) {
+                        this.showToast('Venda realizada com sucesso!');
+                        e.target.reset();
+                        document.getElementById('sale-summary').style.display = 'none';
+                        this.loadMaterials();
+                        this.loadSales();
+                    } else {
+                        throw new Error('Erro na venda');
+                    }
+                } catch (error) {
+                    this.showToast('Erro ao realizar venda', 'error');
+                } finally {
+                    this.hideLoading();
+                }
+            }
+
+            updateSaleInfo() {
+                const materialId = document.getElementById('material-select').value;
+                const material = this.materials.find(m => m.id == materialId);
+                
+                if (material) {
+                    document.getElementById('estoque-disponivel').textContent = `Disponível: ${material.quantidade}`;
+                    document.getElementById('valor-compra-info').textContent = `Valor de compra: R$ ${parseFloat(material.valor_compra).toFixed(2)}`;
+                    document.getElementById('quantidade-venda').max = material.quantidade;
+                    this.calculateSaleTotal();
+                } else {
+                    document.getElementById('estoque-disponivel').textContent = '';
+                    document.getElementById('valor-compra-info').textContent = '';
+                }
+            }
+
+            calculateSaleTotal() {
+                const materialId = document.getElementById('material-select').value;
+                const quantidade = parseFloat(document.getElementById('quantidade-venda').value) || 0;
+                const valorVenda = parseFloat(document.getElementById('valor-venda').value) || 0;
+                
+                const material = this.materials.find(m => m.id == materialId);
+                
+                if (material && quantidade > 0 && valorVenda > 0) {
+                    const total = quantidade * valorVenda;
+                    const custo = quantidade * parseFloat(material.valor_compra);
+                    const lucro = total - custo;
+                    const margem = ((lucro / total) * 100);
+                    
+                    document.getElementById('total-venda').textContent = `R$ ${total.toFixed(2)}`;
+                    document.getElementById('lucro-estimado').textContent = `R$ ${lucro.toFixed(2)}`;
+                    document.getElementById('margem-lucro').textContent = `${margem.toFixed(1)}%`;
+                    document.getElementById('sale-summary').style.display = 'block';
+                } else {
+                    document.getElementById('sale-summary').style.display = 'none';
+                }
+            }
+
+            async loadSales() {
+                try {
+                    const response = await fetch(this.vendasApiUrl);
+                    const sales = await response.json();
+                    this.renderSales(sales);
+                    this.updateSalesMetrics(sales);
+                } catch (error) {
+                    console.error('Erro ao carregar vendas:', error);
+                }
+            }
+
+            renderSales(sales) {
+                const tbody = document.getElementById('recent-sales');
+                tbody.innerHTML = sales.slice(0, 10).map(sale => `
+                    <tr>
+                        <td>${sale.nome_material}</td>
+                        <td>${sale.quantidade}</td>
+                        <td>R$ ${parseFloat(sale.valor_total).toFixed(2)}</td>
+                        <td>R$ ${parseFloat(sale.lucro).toFixed(2)}</td>
+                        <td>${new Date(sale.data_venda).toLocaleDateString('pt-BR')}</td>
+                    </tr>
+                `).join('');
+            }
+
+            updateSalesMetrics(sales) {
+                const totalVendas = sales.length;
+                const receitaTotal = sales.reduce((sum, s) => sum + parseFloat(s.valor_total), 0);
+                const lucroTotal = sales.reduce((sum, s) => sum + parseFloat(s.lucro), 0);
+                const margemMedia = receitaTotal > 0 ? (lucroTotal / receitaTotal) * 100 : 0;
+                
+                document.getElementById('total-vendas-count').textContent = totalVendas;
+                document.getElementById('receita-total').textContent = `R$ ${receitaTotal.toFixed(2)}`;
+                document.getElementById('lucro-total').textContent = `R$ ${lucroTotal.toFixed(2)}`;
+                document.getElementById('margem-media').textContent = `${margemMedia.toFixed(1)}%`;
+                
+                // Vendas de hoje
+                const today = new Date().toISOString().split('T')[0];
+                const salesToday = sales.filter(s => s.data_venda.startsWith(today));
+                const receitaHoje = salesToday.reduce((sum, s) => sum + parseFloat(s.valor_total), 0);
+                document.getElementById('total-sales').textContent = `R$ ${receitaHoje.toFixed(2)}`;
+            }
+
+            handleSearch(e) {
+                const search = e.target.value.toLowerCase();
+                const rows = document.querySelectorAll('#materials-list tr');
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(search) ? '' : 'none';
+                });
+            }
+
+            editMaterial(id) {
+                const material = this.materials.find(m => m.id == id);
+                if (material) {
+                    this.currentEditId = id;
+                    document.getElementById('nome').value = material.nome;
+                    document.getElementById('quantidade').value = material.quantidade;
+                    document.getElementById('valor').value = material.valor_compra;
+                    document.getElementById('cancel-btn').style.display = 'inline-flex';
+                    
+                    // Switch to materials tab
+                    showTab('materials');
+                    document.getElementById('nome').focus();
+                }
+            }
+
+            async deleteMaterial(id) {
+                if (confirm('Tem certeza que deseja excluir este material?')) {
+                    try {
+                        this.showLoading();
+                        const response = await fetch(`${this.apiUrl}/${id}`, { method: 'DELETE' });
+                        
+                        if (response.ok) {
+                            this.showToast('Material excluído!');
+                            this.loadMaterials();
+                        } else {
+                            throw new Error('Erro ao excluir');
+                        }
+                    } catch (error) {
+                        this.showToast('Erro ao excluir material', 'error');
+                    } finally {
+                        this.hideLoading();
+                    }
+                }
+            }
+
+            resetForm() {
+                document.getElementById('material-form').reset();
+                this.currentEditId = null;
+                document.getElementById('cancel-btn').style.display = 'none';
+            }
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+        }
+
+        function resetForm() {
+            app.resetForm();
+        }
+
+        // Initialize app
+        let app;
+        document.addEventListener('DOMContentLoaded', () => {
+            app = new SimpleMaterialManager();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1111 @@
+<!DOCTYPE html><!DOCTYPE html>
+
+<html lang="pt-BR"><html lang="pt-BR">
+
+<head><head>
+
+    <meta charset="UTF-8">    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Almoxarifado - Papelaria</title>    <title>Sistema de Almoxarifado - Papelaria</title>
+
+    <link rel="stylesheet" href="style.css">    <link rel="stylesheet" href="style.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head></head>
+
+<body><body>
+
+    <div class="app-container">    <!-- Sidebar Navigation -->
+
+        <!-- Sidebar -->    <nav class="sidebar">
+
+        <nav class="sidebar">        <div class="sidebar-header">
+
+            <div class="sidebar-header">            <div class="logo">
+
+                <div class="logo">                <i class="fas fa-boxes"></i>
+
+                    <i class="fas fa-box"></i>                <span>Almoxarifado</span>
+
+                    <span>Almoxarifado</span>            </div>
+
+                </div>            <button class="sidebar-toggle">
+
+                <button class="sidebar-toggle" id="sidebar-toggle">                <i class="fas fa-bars"></i>
+
+                    <i class="fas fa-bars"></i>            </button>
+
+                </button>        </div>
+
+            </div>        
+
+                    <ul class="nav-menu">
+
+            <ul class="sidebar-menu">            <li class="nav-item active" data-section="dashboard">
+
+                <li class="menu-item active" data-section="dashboard">                <a href="#" class="nav-link">
+
+                    <a href="#dashboard">                    <i class="fas fa-chart-pie"></i>
+
+                        <i class="fas fa-chart-pie"></i>                    <span>Dashboard</span>
+
+                        <span>Dashboard</span>                </a>
+
+                    </a>            </li>
+
+                </li>            <li class="nav-item" data-section="materiais">
+
+                <li class="menu-item" data-section="materials">                <a href="#" class="nav-link">
+
+                    <a href="#materials">                    <i class="fas fa-boxes"></i>
+
+                        <i class="fas fa-boxes"></i>                    <span>Materiais</span>
+
+                        <span>Materiais</span>                </a>
+
+                    </a>            </li>
+
+                </li>            <li class="nav-item" data-section="vendas">
+
+                <li class="menu-item" data-section="sales">                <a href="#" class="nav-link">
+
+                    <a href="#sales">                    <i class="fas fa-shopping-cart"></i>
+
+                        <i class="fas fa-shopping-cart"></i>                    <span>Vendas</span>
+
+                        <span>Vendas</span>                </a>
+
+                    </a>            </li>
+
+                </li>            <li class="nav-item" data-section="relatorios">
+
+                <li class="menu-item" data-section="reports">                <a href="#" class="nav-link">
+
+                    <a href="#reports">                    <i class="fas fa-chart-line"></i>
+
+                        <i class="fas fa-chart-line"></i>                    <span>Relatórios</span>
+
+                        <span>Relatórios</span>                </a>
+
+                    </a>            </li>
+
+                </li>        </ul>
+
+            </ul>        
+
+                    <div class="sidebar-footer">
+
+            <div class="sidebar-footer">            <div class="user-info">
+
+                <div class="user-info">                <i class="fas fa-user-circle"></i>
+
+                    <i class="fas fa-user-circle"></i>                <span>Administrador</span>
+
+                    <span>Administrador</span>            </div>
+
+                </div>        </div>
+
+            </div>    </nav>
+
+        </nav>
+
+    <!-- Main Content -->
+
+        <!-- Main Content -->    <main class="main-content">
+
+        <main class="main-content">        <header class="content-header">
+
+            <header class="header">            <div class="page-title">
+
+                <div class="header-content">                <h1 id="page-title">Dashboard</h1>
+
+                    <h1 id="page-title">Dashboard</h1>                <p id="page-subtitle">Visão geral do seu almoxarifado</p>
+
+                    <div class="header-actions">            </div>
+
+                        <button class="btn btn-primary" id="add-material-btn">            <div class="header-actions">
+
+                            <i class="fas fa-plus"></i>                <button class="btn btn-primary" id="quick-add-btn">
+
+                            Adicionar Material                    <i class="fas fa-plus"></i>
+
+                        </button>                    Adicionar Material
+
+                    </div>                </button>
+
+                </div>                <button class="btn btn-secondary" id="quick-sale-btn">
+
+            </header>                    <i class="fas fa-shopping-cart"></i>
+
+                    Venda Rápida
+
+            <!-- Dashboard Section -->                </button>
+
+            <section class="content-section active" id="dashboard-section">            </div>
+
+                <div class="dashboard-grid">        </header>
+
+                    <!-- Metrics Cards -->
+
+                    <div class="metrics-row">        <!-- Dashboard Section -->
+
+                        <div class="metric-card">        <section class="content-section active" id="dashboard-section">
+
+                            <div class="metric-icon primary">            <div class="stats-grid">
+
+                                <i class="fas fa-boxes"></i>                <div class="stat-card primary">
+
+                            </div>                    <div class="stat-icon">
+
+                            <div class="metric-content">                        <i class="fas fa-boxes"></i>
+
+                                <span class="metric-value" id="total-materials">0</span>                    </div>
+
+                                <span class="metric-label">Total Materiais</span>                    <div class="stat-info">
+
+                            </div>                        <h3 id="total-materials">0</h3>
+
+                        </div>                        <p>Materiais</p>
+
+                                                <span class="stat-trend">
+
+                        <div class="metric-card">                            <i class="fas fa-arrow-up"></i> +5% este mês
+
+                            <div class="metric-icon success">                        </span>
+
+                                <i class="fas fa-shopping-cart"></i>                    </div>
+
+                            </div>                </div>
+
+                            <div class="metric-content">                
+
+                                <span class="metric-value" id="total-vendas-count">0</span>                <div class="stat-card success">
+
+                                <span class="metric-label">Vendas Hoje</span>                    <div class="stat-icon">
+
+                            </div>                        <i class="fas fa-dollar-sign"></i>
+
+                        </div>                    </div>
+
+                                            <div class="stat-info">
+
+                        <div class="metric-card">                        <h3 id="receita-total">R$ 0,00</h3>
+
+                            <div class="metric-icon warning">                        <p>Receita Total</p>
+
+                                <i class="fas fa-dollar-sign"></i>                        <span class="stat-trend">
+
+                            </div>                            <i class="fas fa-arrow-up"></i> +12% este mês
+
+                            <div class="metric-content">                        </span>
+
+                                <span class="metric-value" id="receita-total">R$ 0,00</span>                    </div>
+
+                                <span class="metric-label">Receita Total</span>                </div>
+
+                            </div>                
+
+                        </div>                <div class="stat-card warning">
+
+                                            <div class="stat-icon">
+
+                        <div class="metric-card">                        <i class="fas fa-chart-line"></i>
+
+                            <div class="metric-icon info">                    </div>
+
+                                <i class="fas fa-chart-line"></i>                    <div class="stat-info">
+
+                            </div>                        <h3 id="lucro-total">R$ 0,00</h3>
+
+                            <div class="metric-content">                        <p>Lucro Total</p>
+
+                                <span class="metric-value" id="lucro-total">R$ 0,00</span>                        <span class="stat-trend">
+
+                                <span class="metric-label">Lucro Total</span>                            <i class="fas fa-arrow-up"></i> +8% este mês
+
+                            </div>                        </span>
+
+                        </div>                    </div>
+
+                    </div>                </div>
+
+                
+
+                    <!-- Charts and Tables Row -->                <div class="stat-card info">
+
+                    <div class="dashboard-widgets">                    <div class="stat-icon">
+
+                        <div class="widget-card">                        <i class="fas fa-shopping-cart"></i>
+
+                            <div class="card-header">                    </div>
+
+                                <h3>Estoque por Material</h3>                    <div class="stat-info">
+
+                                <div class="card-actions">                        <h3 id="total-vendas-count">0</h3>
+
+                                    <button class="btn-icon" title="Atualizar">                        <p>Vendas Realizadas</p>
+
+                                        <i class="fas fa-sync"></i>                        <span class="stat-trend">
+
+                                    </button>                            <i class="fas fa-arrow-up"></i> +15% este mês
+
+                                </div>                        </span>
+
+                            </div>                    </div>
+
+                            <div class="card-content">                </div>
+
+                                <div class="table-container">            </div>
+
+                                    <table id="dashboard-materials-table">            
+
+                                        <thead>            <div class="dashboard-grid">
+
+                                            <tr>                <div class="dashboard-card">
+
+                                                <th>Material</th>                    <div class="card-header">
+
+                                                <th>Estoque</th>                        <h3>Vendas Recentes</h3>
+
+                                                <th>Valor Total</th>                        <button class="btn btn-ghost">Ver Todas</button>
+
+                                                <th>Status</th>                    </div>
+
+                                            </tr>                    <div class="card-content">
+
+                                        </thead>                        <div class="table-container">
+
+                                        <tbody id="dashboard-materials-list">                            <table id="recent-sales-table">
+
+                                        </tbody>                                <thead>
+
+                                    </table>                                    <tr>
+
+                                </div>                                        <th>Material</th>
+
+                            </div>                                        <th>Qtd.</th>
+
+                        </div>                                        <th>Valor</th>
+
+                                        <th>Lucro</th>
+
+                        <div class="widget-card">                                        <th>Data</th>
+
+                            <div class="card-header">                                    </tr>
+
+                                <h3>Vendas Recentes</h3>                                </thead>
+
+                                <span class="badge" id="sales-count-today">0 vendas hoje</span>                                <tbody id="recent-sales-list">
+
+                            </div>                                </tbody>
+
+                            <div class="card-content">                            </table>
+
+                                <div class="sales-timeline" id="sales-timeline">                        </div>
+
+                                    <!-- Timeline items will be populated here -->                    </div>
+
+                                </div>                </div>
+
+                            </div>                
+
+                        </div>                <div class="dashboard-card">
+
+                    </div>                    <div class="card-header">
+
+                </div>                        <h3>Top Produtos</h3>
+
+            </section>                        <button class="btn btn-ghost">Ver Ranking</button>
+
+                    </div>
+
+            <!-- Materials Section -->                    <div class="card-content">
+
+            <section class="content-section" id="materials-section">                        <div class="top-products" id="top-products-list">
+
+                <div class="section-header">                        </div>
+
+                    <h2>Gerenciar Materiais</h2>                    </div>
+
+                    <div class="search-container">                </div>
+
+                        <div class="search-box">            </div>
+
+                            <i class="fas fa-search"></i>        </section>
+
+                            <input type="text" id="search" placeholder="Buscar material...">
+
+                        </div>        <!-- Materiais Section -->
+
+                        <button class="btn btn-primary" id="add-material-btn-2">        <section class="content-section" id="materiais-section">
+
+                            <i class="fas fa-plus"></i>            <div class="section-toolbar">
+
+                            Novo Material                <div class="search-container">
+
+                        </button>                    <div class="search-box">
+
+                    </div>                        <i class="fas fa-search"></i>
+
+                </div>                        <input type="text" id="search" placeholder="Buscar materiais...">
+
+                                    </div>
+
+                <div class="materials-grid">                </div>
+
+                    <div class="table-card">                <div class="toolbar-actions">
+
+                        <div class="card-content">                    <button class="btn btn-outline" id="filter-btn">
+
+                            <div class="table-container">                        <i class="fas fa-filter"></i>
+
+                                <table id="materials-table">                        Filtros
+
+                                    <thead>                    </button>
+
+                                        <tr>                    <button class="btn btn-primary" id="add-material-btn">
+
+                                            <th>Nome</th>                        <i class="fas fa-plus"></i>
+
+                                            <th>Quantidade</th>                        Novo Material
+
+                                            <th>Valor Compra</th>                    </button>
+
+                                            <th>Valor Total</th>                </div>
+
+                                            <th>Status</th>            </div>
+
+                                            <th>Ações</th>            
+
+                                        </tr>            <div class="materials-container">
+
+                                    </thead>                <div class="materials-grid" id="materials-grid">
+
+                                    <tbody id="materials-list">                    <!-- Materials cards will be populated here -->
+
+                                        <!-- Os materiais serão carregados aqui via JavaScript -->                </div>
+
+                                    </tbody>                
+
+                                </table>                <div class="materials-table-view" id="materials-table-view" style="display: none;">
+
+                            </div>                    <div class="table-container">
+
+                                                    <table id="materials-table">
+
+                            <div id="no-materials" class="empty-state" style="display: none;">                            <thead>
+
+                                <i class="fas fa-inbox"></i>                                <tr>
+
+                                <h3>Nenhum material cadastrado</h3>                                    <th>Nome</th>
+
+                                <p>Adicione seu primeiro material para começar</p>                                    <th>Quantidade</th>
+
+                                <button class="btn btn-primary" id="add-first-material">                                    <th>Valor Compra</th>
+
+                                    <i class="fas fa-plus"></i>                                    <th>Valor Total</th>
+
+                                    Adicionar Material                                    <th>Status</th>
+
+                                </button>                                    <th>Ações</th>
+
+                            </div>                                </tr>
+
+                        </div>                            </thead>
+
+                    </div>                            <tbody id="materials-list">
+
+                </div>                            </tbody>
+
+            </section>                        </table>
+
+                    </div>
+
+            <!-- Sales Section -->                </div>
+
+            <section class="content-section" id="sales-section">                
+
+                <div class="sales-layout">                <div class="view-toggle">
+
+                    <div class="sales-form-card">                    <button class="view-btn active" data-view="grid">
+
+                        <div class="card-header">                        <i class="fas fa-th-large"></i>
+
+                            <h3>Nova Venda</h3>                    </button>
+
+                            <div class="card-badge">                    <button class="view-btn" data-view="table">
+
+                                <i class="fas fa-shopping-cart"></i>                        <i class="fas fa-list"></i>
+
+                            </div>                    </button>
+
+                        </div>                </div>
+
+                        <div class="card-content">                
+
+                            <form id="sales-form">                <div id="no-materials" class="empty-state" style="display: none;">
+
+                                <div class="form-grid">                    <i class="fas fa-inbox"></i>
+
+                                    <div class="form-group">                    <h3>Nenhum material encontrado</h3>
+
+                                        <label for="material-select">Material</label>                    <p>Comece adicionando seus primeiros materiais ao estoque</p>
+
+                                        <div class="select-container">                    <button class="btn btn-primary">
+
+                                            <select id="material-select" name="material_id" required>                        <i class="fas fa-plus"></i>
+
+                                                <option value="">Selecione um material</option>                        Adicionar Material
+
+                                            </select>                    </button>
+
+                                            <i class="fas fa-chevron-down"></i>                </div>
+
+                                        </div>            </div>
+
+                                        <small id="estoque-disponivel" class="form-hint"></small>        </section>
+
+                                    </div>
+
+                                            <!-- Vendas Section -->
+
+                                    <div class="form-group">        <section class="content-section" id="vendas-section">
+
+                                        <label for="quantidade-venda">Quantidade</label>            <div class="sales-container">
+
+                                        <input type="number" id="quantidade-venda" name="quantidade" min="1" required>                <div class="sales-form-card">
+
+                                    </div>                    <div class="card-header">
+
+                                                            <h3>Nova Venda</h3>
+
+                                    <div class="form-group">                        <div class="card-actions">
+
+                                        <label for="valor-venda">Valor de Venda</label>                            <button class="btn btn-ghost" id="reset-sale">
+
+                                        <div class="input-group">                                <i class="fas fa-refresh"></i>
+
+                                            <span class="input-prefix">R$</span>                                Limpar
+
+                                            <input type="number" id="valor-venda" name="valor_venda" min="0" step="0.01" required>                            </button>
+
+                                        </div>                        </div>
+
+                                        <small id="valor-compra-info" class="form-hint"></small>                    </div>
+
+                                    </div>                    <div class="card-content">
+
+                                </div>                        <form id="sales-form">
+
+                                                            <div class="form-grid">
+
+                                <div class="sale-summary" id="sale-summary" style="display: none;">                                <div class="form-group">
+
+                                    <div class="summary-grid">                                    <label for="material-select">Material</label>
+
+                                        <div class="summary-item">                                    <div class="select-container">
+
+                                            <span class="summary-label">Total da Venda</span>                                        <select id="material-select" name="material_id" required>
+
+                                            <span class="summary-value" id="total-venda">R$ 0,00</span>                                            <option value="">Selecione um material</option>
+
+                                        </div>                                        </select>
+
+                                        <div class="summary-item success">                                        <i class="fas fa-chevron-down"></i>
+
+                                            <span class="summary-label">Lucro Estimado</span>                                    </div>
+
+                                            <span class="summary-value" id="lucro-estimado">R$ 0,00</span>                                    <small id="estoque-disponivel" class="form-hint"></small>
+
+                                        </div>                                </div>
+
+                                        <div class="summary-item info">                                
+
+                                            <span class="summary-label">Margem</span>                                <div class="form-group">
+
+                                            <span class="summary-value" id="margem-lucro">0%</span>                                    <label for="quantidade-venda">Quantidade</label>
+
+                                        </div>                                    <input type="number" id="quantidade-venda" name="quantidade" min="1" required>
+
+                                    </div>                                </div>
+
+                                </div>                                
+
+                                                                <div class="form-group">
+
+                                <div class="form-actions">                                    <label for="valor-venda">Valor de Venda</label>
+
+                                    <button type="submit" class="btn btn-success btn-block">                                    <div class="input-group">
+
+                                        <i class="fas fa-shopping-cart"></i>                                        <span class="input-prefix">R$</span>
+
+                                        Realizar Venda                                        <input type="number" id="valor-venda" name="valor_venda" min="0" step="0.01" required>
+
+                                    </button>                                    </div>
+
+                                </div>                                    <small id="valor-compra-info" class="form-hint"></small>
+
+                            </form>                                </div>
+
+                        </div>                            </div>
+
+                    </div>                            
+
+                                                <div class="sale-summary" id="sale-summary" style="display: none;">
+
+                    <div class="sales-history-card">                                <div class="summary-grid">
+
+                        <div class="card-header">                                    <div class="summary-item">
+
+                            <h3>Histórico de Vendas</h3>                                        <span class="summary-label">Total da Venda</span>
+
+                            <span class="badge" id="total-sales-badge">0 vendas</span>                                        <span class="summary-value" id="total-venda">R$ 0,00</span>
+
+                        </div>                                    </div>
+
+                        <div class="card-content">                                    <div class="summary-item success">
+
+                            <div class="table-container">                                        <span class="summary-label">Lucro Estimado</span>
+
+                                <table id="sales-history-table">                                        <span class="summary-value" id="lucro-estimado">R$ 0,00</span>
+
+                                    <thead>                                    </div>
+
+                                        <tr>                                    <div class="summary-item info">
+
+                                            <th>Material</th>                                        <span class="summary-label">Margem</span>
+
+                                            <th>Qtd</th>                                        <span class="summary-value" id="margem-lucro">0%</span>
+
+                                            <th>Valor</th>                                    </div>
+
+                                            <th>Lucro</th>                                </div>
+
+                                            <th>Data</th>                            </div>
+
+                                        </tr>                            
+
+                                    </thead>                            <div class="form-actions">
+
+                                    <tbody id="sales-history-list">                                <button type="submit" class="btn btn-success btn-block">
+
+                                    </tbody>                                    <i class="fas fa-shopping-cart"></i>
+
+                                </table>                                    Realizar Venda
+
+                            </div>                                </button>
+
+                        </div>                            </div>
+
+                    </div>                        </form>
+
+                </div>                    </div>
+
+            </section>                </div>
+
+                
+
+            <!-- Reports Section -->                <div class="recent-sales-card">
+
+            <section class="content-section" id="reports-section">                    <div class="card-header">
+
+                <div class="reports-grid">                        <h3>Vendas do Dia</h3>
+
+                    <div class="report-card">                        <span class="badge" id="sales-count-today">0 vendas</span>
+
+                        <div class="card-header">                    </div>
+
+                            <h3>Análise de Vendas</h3>                    <div class="card-content">
+
+                            <select class="period-selector">                        <div class="sales-timeline" id="sales-timeline">
+
+                                <option>Últimos 7 dias</option>                            <!-- Timeline items will be populated here -->
+
+                                <option>Últimos 30 dias</option>                        </div>
+
+                                <option>Últimos 90 dias</option>                    </div>
+
+                            </select>                </div>
+
+                        </div>            </div>
+
+                        <div class="card-content">        </section>
+
+                            <div class="chart-placeholder">
+
+                                <i class="fas fa-chart-area"></i>        <!-- Relatórios Section -->
+
+                                <p>Gráfico de vendas será implementado aqui</p>        <section class="content-section" id="relatorios-section">
+
+                            </div>            <div class="reports-grid">
+
+                        </div>                <div class="report-card">
+
+                    </div>                    <div class="card-header">
+
+                                            <h3>Análise de Vendas</h3>
+
+                    <div class="report-card">                        <select class="period-selector">
+
+                        <div class="card-header">                            <option>Últimos 7 dias</option>
+
+                            <h3>Margem de Lucro</h3>                            <option>Últimos 30 dias</option>
+
+                            <span class="trend positive">                            <option>Últimos 90 dias</option>
+
+                                <i class="fas fa-arrow-up"></i>                        </select>
+
+                                +12%                    </div>
+
+                            </span>                    <div class="card-content">
+
+                        </div>                        <div class="chart-placeholder">
+
+                        <div class="card-content">                            <i class="fas fa-chart-area"></i>
+
+                            <div class="metric-display">                            <p>Gráfico de vendas será implementado aqui</p>
+
+                                <span class="metric-value" id="margem-media-report">0%</span>                        </div>
+
+                                <span class="metric-label">Margem Média</span>                    </div>
+
+                            </div>                </div>
+
+                        </div>                
+
+                    </div>                <div class="report-card">
+
+                    <div class="card-header">
+
+                    <div class="report-card full-width">                        <h3>Margem de Lucro</h3>
+
+                        <div class="card-header">                        <span class="trend positive">
+
+                            <h3>Top Produtos</h3>                            <i class="fas fa-arrow-up"></i>
+
+                            <div class="card-actions">                            +12%
+
+                                <button class="btn-icon" title="Exportar">                        </span>
+
+                                    <i class="fas fa-download"></i>                    </div>
+
+                                </button>                    <div class="card-content">
+
+                            </div>                        <div class="metric-display">
+
+                        </div>                            <span class="metric-value" id="margem-media">0%</span>
+
+                        <div class="card-content">                            <span class="metric-label">Margem Média</span>
+
+                            <div class="table-container">                        </div>
+
+                                <table id="top-products-table">                    </div>
+
+                                    <thead>                </div>
+
+                                        <tr>            </div>
+
+                                            <th>Posição</th>        </section>
+
+                                            <th>Material</th>
+
+                                            <th>Vendido</th>        <!-- Material Form Modal -->
+
+                                            <th>Receita</th>        <div class="modal" id="material-modal">
+
+                                            <th>Lucro</th>            <div class="modal-content">
+
+                                            <th>Margem</th>                <div class="modal-header">
+
+                                        </tr>                    <h3 id="form-title">Adicionar Material</h3>
+
+                                    </thead>                    <button class="modal-close" id="close-modal">
+
+                                    <tbody id="top-products-list">                        <i class="fas fa-times"></i>
+
+                                    </tbody>                    </button>
+
+                                </table>                </div>
+
+                            </div>                <div class="modal-body">
+
+                        </div>                    <form id="material-form">
+
+                    </div>                        <div class="form-grid">
+
+                </div>                            <div class="form-group span-full">
+
+            </section>                                <label for="nome">Nome do Material</label>
+
+        </main>                                <input type="text" id="nome" name="nome" required placeholder="Ex: Caneta Azul BIC">
+
+                            </div>
+
+        <!-- Material Form Modal -->                            
+
+        <div class="modal" id="material-modal">                            <div class="form-group">
+
+            <div class="modal-content">                                <label for="quantidade">Quantidade</label>
+
+                <div class="modal-header">                                <input type="number" id="quantidade" name="quantidade" min="0" required placeholder="0">
+
+                    <h3 id="form-title">Adicionar Material</h3>                            </div>
+
+                    <button class="modal-close" id="close-modal">                            
+
+                        <i class="fas fa-times"></i>                            <div class="form-group">
+
+                    </button>                                <label for="valor">Valor de Compra</label>
+
+                </div>                                <div class="input-group">
+
+                <div class="modal-body">                                    <span class="input-prefix">R$</span>
+
+                    <form id="material-form">                                    <input type="number" id="valor" name="valor" min="0" step="0.01" required placeholder="0,00">
+
+                        <div class="form-grid">                                </div>
+
+                            <div class="form-group span-full">                            </div>
+
+                                <label for="nome">Nome do Material</label>                        </div>
+
+                                <input type="text" id="nome" name="nome" required placeholder="Ex: Caneta Azul BIC">                        
+
+                            </div>                        <div class="modal-actions">
+
+                                                        <button type="button" id="cancel-btn" class="btn btn-outline">
+
+                            <div class="form-group">                                <i class="fas fa-times"></i>
+
+                                <label for="quantidade">Quantidade</label>                                Cancelar
+
+                                <input type="number" id="quantidade" name="quantidade" min="0" required placeholder="0">                            </button>
+
+                            </div>                            <button type="submit" id="submit-btn" class="btn btn-primary">
+
+                                                            <i class="fas fa-save"></i>
+
+                            <div class="form-group">                                Salvar
+
+                                <label for="valor">Valor de Compra</label>                            </button>
+
+                                <div class="input-group">                        </div>
+
+                                    <span class="input-prefix">R$</span>                    </form>
+
+                                    <input type="number" id="valor" name="valor" min="0" step="0.01" required placeholder="0,00">                </div>
+
+                                </div>            </div>
+
+                            </div>        </div>
+
+                        </div>                <form id="material-form">
+
+                                            <div class="form-group">
+
+                        <div class="modal-actions">                        <label for="nome">Nome do Material:</label>
+
+                            <button type="button" id="cancel-btn" class="btn btn-outline">                        <input type="text" id="nome" name="nome" required>
+
+                                <i class="fas fa-times"></i>                    </div>
+
+                                Cancelar                    
+
+                            </button>                    <div class="form-row">
+
+                            <button type="submit" id="submit-btn" class="btn btn-primary">                        <div class="form-group">
+
+                                <i class="fas fa-save"></i>                            <label for="quantidade">Quantidade:</label>
+
+                                Salvar                            <input type="number" id="quantidade" name="quantidade" min="0" required>
+
+                            </button>                        </div>
+
+                        </div>                        
+
+                    </form>                        <div class="form-group">
+
+                </div>                            <label for="valor">Valor (R$):</label>
+
+            </div>                            <input type="number" id="valor" name="valor" min="0" step="0.01" required>
+
+        </div>                        </div>
+
+                    </div>
+
+        <!-- Confirmation Modal -->                    
+
+        <div class="modal" id="confirm-modal">                    <div class="form-buttons">
+
+            <div class="modal-content">                        <button type="submit" id="submit-btn">
+
+                <div class="modal-header warning">                            <i class="fas fa-save"></i> Salvar
+
+                    <h3><i class="fas fa-exclamation-triangle"></i> Confirmar Ação</h3>                        </button>
+
+                </div>                        <button type="button" id="cancel-btn" style="display: none;">
+
+                <div class="modal-body">                            <i class="fas fa-times"></i> Cancelar
+
+                    <p id="confirm-message">Tem certeza que deseja realizar esta ação?</p>                        </button>
+
+                </div>                    </div>
+
+                <div class="modal-actions">                </form>
+
+                    <button id="cancel-confirm" class="btn btn-outline">            </section>
+
+                        <i class="fas fa-times"></i>
+
+                        Cancelar            <!-- Lista de materiais -->
+
+                    </button>            <section class="list-section">
+
+                    <button id="confirm-action" class="btn btn-danger">                <div class="section-header">
+
+                        <i class="fas fa-check"></i>                    <h2>Materiais Cadastrados</h2>
+
+                        Confirmar                    <div class="search-box">
+
+                    </button>                        <input type="text" id="search" placeholder="Buscar material...">
+
+                </div>                        <i class="fas fa-search"></i>
+
+            </div>                    </div>
+
+        </div>                </div>
+
+                
+
+        <!-- Toast Notifications -->                <div class="table-container">
+
+        <div class="toast-container" id="toast-container">                    <table id="materials-table">
+
+        </div>                        <thead>
+
+                            <tr>
+
+        <!-- Loading Overlay -->                                <th>Nome</th>
+
+        <div class="loading-overlay" id="loading-overlay">                                <th>Quantidade</th>
+
+            <div class="loading-spinner">                                <th>Valor Compra</th>
+
+                <div class="spinner"></div>                                <th>Valor Total</th>
+
+                <span>Carregando...</span>                                <th>Movimentações</th>
+
+            </div>                                <th>Ações</th>
+
+        </div>                            </tr>
+
+    </div>                        </thead>
+
+                        <tbody id="materials-list">
+
+    <script src="app.js"></script>                            <!-- Os materiais serão carregados aqui via JavaScript -->
+
+</body>                        </tbody>
+
+</html>                    </table>
+                </div>
+                
+                <div id="no-materials" class="no-materials" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>Nenhum material cadastrado ainda.</p>
+                </div>
+            </section>
+
+            <!-- Seção de Vendas -->
+            <section class="sales-section">
+                <h2><i class="fas fa-shopping-cart"></i> Realizar Venda</h2>
+                
+                <form id="sales-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="material-select">Material:</label>
+                            <select id="material-select" name="material_id" required>
+                                <option value="">Selecione um material</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quantidade-venda">Quantidade:</label>
+                            <input type="number" id="quantidade-venda" name="quantidade" min="1" required>
+                            <small id="estoque-disponivel" class="estoque-info"></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="valor-venda">Valor de Venda (R$):</label>
+                            <input type="number" id="valor-venda" name="valor_venda" min="0" step="0.01" required>
+                            <small id="valor-compra-info" class="valor-info"></small>
+                        </div>
+                    </div>
+                    
+                    <div class="sale-summary" id="sale-summary" style="display: none;">
+                        <div class="summary-item">
+                            <span>Total da Venda:</span>
+                            <span id="total-venda">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Lucro Estimado:</span>
+                            <span id="lucro-estimado" class="lucro">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Margem de Lucro:</span>
+                            <span id="margem-lucro">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-shopping-cart"></i> Realizar Venda
+                        </button>
+                        <button type="button" id="reset-sale" class="btn-secondary">
+                            <i class="fas fa-times"></i> Limpar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Dashboard de Lucros -->
+            <section class="dashboard-section">
+                <h2><i class="fas fa-chart-line"></i> Dashboard de Vendas</h2>
+                
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div>
+                            <h3 id="total-vendas-count">0</h3>
+                            <p>Vendas Realizadas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div>
+                            <h3 id="receita-total">R$ 0,00</h3>
+                            <p>Receita Total</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card success">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <h3 id="lucro-total">R$ 0,00</h3>
+                            <p>Lucro Total</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card info">
+                        <i class="fas fa-percentage"></i>
+                        <div>
+                            <h3 id="margem-media">0%</h3>
+                            <p>Margem Média</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-tables">
+                    <div class="table-card">
+                        <h3>Últimas Vendas</h3>
+                        <div class="table-container">
+                            <table id="recent-sales-table">
+                                <thead>
+                                    <tr>
+                                        <th>Material</th>
+                                        <th>Quantidade</th>
+                                        <th>Valor Venda</th>
+                                        <th>Lucro</th>
+                                        <th>Data</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-sales-list">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="table-card">
+                        <h3>Top Produtos Vendidos</h3>
+                        <div class="table-container">
+                            <table id="top-products-table">
+                                <thead>
+                                    <tr>
+                                        <th>Material</th>
+                                        <th>Vendido</th>
+                                        <th>Receita</th>
+                                        <th>Lucro</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="top-products-list">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumo -->
+            <section class="summary-section">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <i class="fas fa-cubes"></i>
+                        <div>
+                            <h3 id="total-materials">0</h3>
+                            <p>Total de Materiais</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <i class="fas fa-boxes"></i>
+                        <div>
+                            <h3 id="total-items">0</h3>
+                            <p>Total de Itens</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div>
+                            <h3 id="total-value">R$ 0,00</h3>
+                            <p>Valor Total</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de confirmação -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirmar Exclusão</h3>
+            <p>Tem certeza que deseja excluir este material? Esta ação não pode ser desfeita.</p>
+            <div class="modal-buttons">
+                <button id="confirm-delete" class="btn-danger">
+                    <i class="fas fa-trash"></i> Excluir
+                </button>
+                <button id="cancel-delete">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast para notificações -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

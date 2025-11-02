@@ -1,0 +1,10 @@
+services:
+  xampp:
+    image: tomsik68/xampp:latest
+    container_name: almoxarifado_xampp
+    ports:
+      - "8080:80"
+      - "3307:3306"
+    volumes:
+      - ./:/opt/lampp/htdocs/almoxarifado_papelaria
+    restart: unless-stopped

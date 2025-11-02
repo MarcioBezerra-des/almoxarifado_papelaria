@@ -1,0 +1,36 @@
+# Logs
+*.log
+logs/
+
+# Database
+mysql/
+*.sql
+
+# Docker
+.docker/
+
+# Temporary files
+tmp/
+temp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node modules (se usar Node.js futuramente)
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Backup files
+*.bak
+*.backup
